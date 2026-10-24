@@ -1,0 +1,52 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    working_dir: /workspace/backend
+    volumes:
+      - .:/workspace
+      - backend_node_modules:/workspace/backend/node_modules
+    env_file:
+      - .env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      HOST: 0.0.0.0
+      DATABASE_URL: postgres://kosensai_app:Kosensai-App@db:5432/kosensai
+      DATABASE_OWNER_URL: postgres://kosensai:Kosensai-Administrator@db:5432/kosensai
+    ports:
+      - ":3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: >
+      sh -c
+      "npm run migrate:up &&
+      npm run dev"
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:?DB_NAME is required}
+      POSTGRES_USER: ${DB_USER:?DB_USER is required}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?APP_DB_PASSWORD is required}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/apps/api/infra/db/init:/docker-entrypoint-initdb.d:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  backend_node_modules:
+  postgres_data:

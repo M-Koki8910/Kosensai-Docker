@@ -1,0 +1,39 @@
+name: kosensai
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    env_file: ../../../../.env
+    environment:
+      POSTGRES_DB: kosensai
+      POSTGRES_USER: kosensai
+      POSTGRES_PASSWORD: Kosensai-Administrator
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+
+  # テスト専用。tmpfs に置くため、停止するとデータは消える
+  db-test:
+    image: postgres:17
+    restart: unless-stopped
+    env_file: ../../../../.env
+    environment:
+      POSTGRES_DB: kosensai_test
+      POSTGRES_USER: kosensai
+      POSTGRES_PASSWORD: Kosensai-Administrator
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/lib/postgresql/data
+
+volumes:
+  pgdata:

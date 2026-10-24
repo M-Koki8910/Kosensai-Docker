@@ -1,0 +1,1 @@
+export { adminOpsRouter } from './router.js';

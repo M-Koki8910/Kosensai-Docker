@@ -1,0 +1,8 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^python3 - <<'PY'\nfrom pathlib import Path\np=Path\\('/Users/kouki/ドキュメント/Kosensai-Docker/backend/apps/api/public/dist/assets/index-iYyL80v1\\.js'\\)\ns=p\\.read_text\\(\\)\nfor needle in \\['fetch\\(', 'stamp-survey', 'event-participant', '/api', 'announcements', 'lottery', 'posts', 'stamp/'\\]:\n    print\\('\\\\nNEEDLE', needle\\)\n    start=0\n    count=0\n    while True:\n        i=s\\.find\\(needle,start\\)\n        if i<0 or count>=10: break\n        print\\(s\\[max\\(0,i-180\\):i\\+260\\]\\)\n        start=i\\+len\\(needle\\); count\\+=1\nPY$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    }
+}

@@ -1,0 +1,23 @@
+
+{
+  "name": "kosensai-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "migrate:up": "node --env-file-if-exists=../.env node_modules/node-pg-migrate/bin/node-pg-migrate.js up --migrations-dir apps/api/migrations --database-url-var DATABASE_OWNER_URL --check-order",
+    "migrate:down": "node --env-file-if-exists=../.env node_modules/node-pg-migrate/bin/node-pg-migrate.js down --migrations-dir apps/api/migrations --database-url-var DATABASE_OWNER_URL",
+    "test": "node --env-file-if-exists=../.env node_modules/vitest/vitest.mjs run apps/api/tests"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "pg": "^8.16.3",
+    "zod": "^3.22.8"
+  },
+  "devDependencies": {
+    "node-pg-migrate": "^7.0.0",
+    "vitest": "^2.1.0"
+  }
+}

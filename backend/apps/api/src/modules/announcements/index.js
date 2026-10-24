@@ -1,0 +1,1 @@
+export { announcementPublicRouter, announcementAdminRouter } from './router.js';

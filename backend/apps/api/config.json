@@ -1,0 +1,20 @@
+{
+  "pages": {
+    "index": true,
+    "about/about": true,
+    "enjoy/guest": true,
+    "enjoy/shop": true,
+    "enjoy/event": true,
+    "enjoy/stamp-rally": true,
+    "other/lottery-entry": true,
+    "lottery-guide": true,
+    "lottery-prizes": true,
+    "venue/schedule": true,
+    "about/company": true,
+    "venue/map": true,
+    "other/announcements": true,
+    "other/bulletin": true,
+    "access": true
+  },
+  "siteWidePublished": true
+}
